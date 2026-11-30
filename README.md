@@ -3,6 +3,7 @@
 CSCE 567 final project by Farid Tavakoli, University of South Carolina, Fall 2026.
 
 **Live site:** https://faridtav.github.io/flight-delays/
+
 **Charts:** https://public.tableau.com/app/profile/farid.tavakoli/viz/FlightDelays2025/AirlineReliability
 
 ## Data
