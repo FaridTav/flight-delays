@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fly Early, Fly Smart: 2025 U.S. Flight Delays</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- below lets each <tableau-viz> tag below show a chart -->
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-text">
+    <h1>Fly early, fly smart</h1>
+    <p>What 7,001,619 U.S. domestic flights from 2025 say about when, where, and why flights run late.</p>
+  </div>
+
+  <table class="board">
+    <tr><th>Departs</th><th>Leaves on time</th><th>Runs late</th></tr>
+    <tr><td>06:00</td><td>92%</td><td>1 in 13</td></tr>
+    <tr><td>08:00</td><td>88%</td><td>1 in 8</td></tr>
+    <tr><td>10:00</td><td>83%</td><td>1 in 6</td></tr>
+    <tr><td>12:00</td><td>79%</td><td class="late">1 in 5</td></tr>
+    <tr><td>14:00</td><td>75%</td><td class="late">1 in 4</td></tr>
+    <tr><td>16:00</td><td>71%</td><td class="late">1 in 3</td></tr>
+    <tr><td>18:00</td><td>68%</td><td class="late">1 in 3</td></tr>
+    <tr><td>20:00</td><td>66%</td><td class="late">1 in 3</td></tr>
+  </table>
+</header>
+
+<main>
+
+  <section>
+    <h2>Executive summary</h2>
+    <p>Most delays are not caused by bad weather. Weather accounts for only 6% of delay minutes, while late-arriving aircraft and airline problems together account for 72%. Those delays build on each other as the day goes on.</p>
+    <p>That gives travelers a simple lever. A 6 AM departure leaves on time 92% of the time; an 8 PM departure, only 66%. The airline matters too: the most reliable carrier arrives on time 83% of the time, the least reliable 72%.</p>
+  </section>
+
+  <section>
+    <h2>The data</h2>
+    <p><strong>Every domestic flight.</strong> The U.S. Bureau of Transportation Statistics records every domestic flight by the large U.S. airlines: when it was scheduled, when it left and arrived, whether it was cancelled, and what caused each delay.</p>
+    <p><strong>How busy each airport is.</strong> The flight records were joined with passenger counts for the 65 busiest U.S. airports, scraped from Wikipedia. The two datasets share the three-letter airport code, such as ATL for Atlanta. 64 of the 65 airports appear in the flight data, and together they handle 83% of all departures.</p>
+  </section>
+
+  <section class="chart">
+    <h2>Which airline is most reliable?</h2>
+    <p>Share of each airline's flights that arrived within 15 minutes of schedule. Hawaiian (83%) and Delta (80%) lead; Frontier and PSA (72%) trail. The line marks the average airline, 77%.</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/AirlineReliability" toolbar="hidden" hide-tabs width="100%" height="520px"></tableau-viz>
+  </section>
+
+  <section class="chart">
+    <h2>Where are delays worst?</h2>
+    <p>Each state is shaded by the share of its departures that left 15 or more minutes late. Hub states such as Colorado, Texas, Illinois and Maryland are darkest; Idaho, Utah and Oregon are lightest.</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/StateMap" toolbar="hidden" hide-tabs width="100%" height="560px"></tableau-viz>
+  </section>
+
+  <section class="chart">
+    <h2>Which airports run late?</h2>
+    <p>Circle size is passengers in 2025; color is the share of late departures. Dallas/Fort Worth is the latest large airport (29% late), followed by Denver, Baltimore and Washington Reagan. Honolulu and Salt Lake City are the most punctual.</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/AirportMap" toolbar="hidden" hide-tabs width="100%" height="580px"></tableau-viz>
+  </section>
+
+  <section class="chart">
+    <h2>Do busier airports run later?</h2>
+    <p>This chart uses both datasets: passengers from the scraped airport list and delays from the flight records. Busier airports do run a little later, but size explains only about a quarter of the difference (R&sup2; = 0.25). Atlanta, the busiest airport, beats the trend.</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/PassengersVsDelays" toolbar="hidden" hide-tabs width="100%" height="520px"></tableau-viz>
+  </section>
+
+  <section class="chart">
+    <h2>What time should you fly?</h2>
+    <p>Each square is a day and departure hour, colored by the share of flights that left late. Delays build all day, from 8% at 6 AM to 34% at 8 PM. Tuesday and Wednesday are calmest; Sunday evening is the worst time of the week.</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/WhenToFly" toolbar="hidden" hide-tabs width="100%" height="460px"></tableau-viz>
+  </section>
+
+  <section class="chart">
+    <h2>When in the year is flying worst?</h2>
+    <p>Share of flights late or cancelled each month; the black line is all airlines together. July is worst (30%), with June and December close behind. September is best (17%).</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/MonthlyTrend" toolbar="hidden" hide-tabs width="100%" height="500px"></tableau-viz>
+  </section>
+
+  <section class="chart">
+    <h2>Why are flights late?</h2>
+    <p>Each bar splits an airline's delay minutes into the five official causes. Late-arriving aircraft (39%) and airline problems (32%) dominate; weather is only 6%.</p>
+    <tableau-viz src="https://public.tableau.com/views/FlightDelays2025/DelayCauses" toolbar="hidden" hide-tabs width="100%" height="520px"></tableau-viz>
+  </section>
+
+  <section>
+    <h2>What to do next time you book</h2>
+    <ol>
+      <li><strong>Book the first flights of the day.</strong> 92% of 6 AM flights leave on time, compared with 66% at 8 PM.</li>
+      <li><strong>Choose the airline, not just the fare.</strong> A slightly higher fare on a more reliable airline can save hours.</li>
+      <li><strong>Leave longer connections later in the day,</strong> especially at busy hubs like Dallas/Fort Worth and Denver.</li>
+      <li><strong>Plan extra time in summer and December.</strong> If your dates are flexible, September and Tuesday or Wednesday are the most reliable.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <h2>Data and methods</h2>
+  <p>Flight data: <a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr">U.S. Bureau of Transportation Statistics, On-Time Performance</a>, January to December 2025. Airport passengers: <a href="https://en.wikipedia.org/wiki/List_of_the_busiest_airports_in_the_United_States">Wikipedia, busiest airports in the United States</a>.</p>
+  <p>Cleaned and merged in Python (pandas), visualized in Tableau Public. A flight is late when it leaves or arrives 15 or more minutes after schedule.</p>
+  <p>
+    <a href="https://public.tableau.com/app/profile/farid.tavakoli/viz/FlightDelays2025/AirlineReliability">Charts on Tableau Public</a> &middot;
+    <a href="https://github.com/FaridTav/flight-delays">Source code on GitHub</a>
+  </p>
+  <p class="credit">Farid Tavakoli, CSCE 567, University of South Carolina, Fall 2026</p>
+</footer>
+
+</body>
+</html>

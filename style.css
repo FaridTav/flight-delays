@@ -1,0 +1,121 @@
+/* style.css for website */
+
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #14213d;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1, h2 {
+  font-family: Arial, sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: #2f6fb3;
+}
+
+/* header with the departure board */
+
+header {
+  background: #23272e;
+  color: white;
+  padding: 50px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+}
+
+.header-text {
+  max-width: 450px;
+}
+
+h1 {
+  color: #f2b632;
+  font-size: 64px;
+  margin: 0 0 15px;
+}
+
+.board {
+  border-collapse: collapse;
+  font-family: "Courier New", monospace;
+  font-size: 24px;
+}
+
+.board th {
+  color: #9aa3b0;
+  font-size: 14px;
+  text-align: left;
+  text-transform: uppercase;
+  padding: 0 25px 8px 0;
+}
+
+.board td {
+  color: #f2b632;
+  padding: 6px 25px 6px 0;
+  border-top: 1px solid #3a3f48;
+}
+
+.board td.late {
+  color: #ff7b73;
+}
+
+/* main content */
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+section {
+  margin-bottom: 50px;
+}
+
+/* each chart sits in a white card */
+.chart {
+  background: white;
+  border: 1px solid #d9dee6;
+  border-radius: 8px;
+  padding: 25px;
+}
+
+.chart p {
+  color: #4a5568;
+}
+
+/* make each Tableau chart fill the width of its card */
+tableau-viz {
+  display: block;
+  width: 100%;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+/* footer */
+
+footer {
+  background: #14213d;
+  color: #d5dae2;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+footer h2 {
+  color: white;
+}
+
+footer a {
+  color: #f2b632;
+}
+
+.credit {
+  color: #9aa3b0;
+}
